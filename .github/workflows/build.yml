@@ -28,7 +28,7 @@ jobs:
           source /opt/esp/idf/export.sh
           idf.py set-target esp32c6
           idf.py build
-          idf.py merge-bin -o build/xiao_c6_zb_led_merged.bin -f raw
+          idf.py merge-bin -o xiao_c6_zb_led_merged.bin -f raw
 
       - name: Upload firmware artifacts
         uses: actions/upload-artifact@v4
