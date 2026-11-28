@@ -28,7 +28,7 @@
 #define PAIR_HOLD_TICKS      30           // 30 * 100 ms = 3.0 s continuous hold to factory reset
 
 // ZCL Basic Cluster strings: leading byte MUST be exact hex character count (max 32)
-static char s_manufacturer_name[] = "\x06" "@Vajera";        // 6 chars
+static char s_manufacturer_name[] = "\x07" "@Vajera";        // 7 chars
 static char s_model_identifier[]  = "\x0D" "ZBFairyLight1"; // 13 chars
 
 // Static handles & state (zero runtime heap allocation)
