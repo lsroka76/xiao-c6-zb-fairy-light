@@ -16,7 +16,7 @@
 #define HA_LIGHT_ENDPOINT    1
 
 // Seeed Studio XIAO ESP32-C6 pinout
-#define PIN_LED_GATE         GPIO_NUM_21  // XIAO D3 -> 100 Ohm -> N-MOSFET Gate (+ 1 MOhm to GND)
+#define PIN_LED_GATE         GPIO_NUM_21  // XIAO D3 -> 100 Ohm -> N-MOSFET Gate (+ 10 kOhm to GND)
 #define PIN_PAIR_BTN         GPIO_NUM_9   // XIAO B (BOOT) button (active LOW)
 #define PIN_RF_SW_PWR        GPIO_NUM_3   // Internal RF switch power (LOW = ON)
 #define PIN_RF_ANT_SEL       GPIO_NUM_14  // LOW = onboard ceramic, HIGH = external u.FL
@@ -81,7 +81,7 @@ static void led_init(void) {
         .pin_bit_mask = (1ULL << PIN_LED_GATE),
         .mode         = GPIO_MODE_OUTPUT,
         .pull_up_en   = GPIO_PULLUP_DISABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE, // External 1 MOhm pull-down keeps gate LOW at boot
+        .pull_down_en = GPIO_PULLDOWN_DISABLE, // External pull-down keeps gate LOW at boot
         .intr_type    = GPIO_INTR_DISABLE
     };
     ESP_ERROR_CHECK(gpio_config(&io_cfg));
